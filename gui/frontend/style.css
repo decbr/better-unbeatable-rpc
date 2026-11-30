@@ -151,14 +151,27 @@ textarea.diagnostics {
   border-radius: 8px;
   padding: 10px 12px;
 }
+/* spacing measured off a real Discord activity card */
+.presence { gap: 8px; align-items: flex-start; }
+.presence-images { position: relative; flex: none; display: flex; }
 .presence-art {
-  flex: none;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 8px;
   object-fit: cover;
 }
-.presence-text { min-width: 0; }
+/* Discord's small image: a round badge over the art's corner, ringed in the card colour */
+.presence-small {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--raised);
+}
+.presence-small[hidden] { display: none; }
+.presence-text { min-width: 0; line-height: 17px; }
 .presence-app { font-weight: 700; }
 .presence-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* like Discord: the title is bold; both lines are the same colour and regular weight */
@@ -166,6 +179,7 @@ textarea.diagnostics {
   display: flex;
   align-items: center;
   gap: 4px;
+  margin-top: 2px;
   color: var(--timer);
   font-family: ui-monospace, "DejaVu Sans Mono", monospace;
 }

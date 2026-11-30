@@ -34,7 +34,10 @@
           <dt>Discord</dt><dd id="discord"></dd>
         </dl>
         <div class="presence" id="presence">
-          <img class="presence-art" src="unbeatable.png" alt="">
+          <div class="presence-images">
+            <img class="presence-art" id="p-art" src="unbeatable.png" alt="" onerror="this.src='unbeatable.png'">
+            <img class="presence-small" id="p-small" alt="" hidden onerror="this.hidden=true">
+          </div>
           <div class="presence-text">
             <div class="presence-app">UNBEATABLE</div>
             <div class="presence-line" id="p-details"></div>

@@ -7,6 +7,7 @@ let file = {};          // the settings file as it will be saved
 let overridden = [];  // keys the daemon says are set by env or flags
 let effective = null;  // the settings the daemon is using, when it's running
 let timerStart = 0; // unix seconds of the shown activity's timer, or 0
+let artShown = ""; // [clientId, large, small] art keys on the status card, as JSON
 let lastDaemonConfig = ""; // the daemon's settings at the last poll, to spot outside edits
 let lastStatus = null;  // the last App.Status result
 let health = null;      // the last App.Health result: checks, mod version, game open
@@ -867,6 +868,19 @@ async function refreshStatus() {
     $("p-details").textContent = a.details || "";
     $("p-state").textContent = a.state || "";
     timerStart = a.timestamps && a.timestamps.start ? a.timestamps.start : 0;
+    const as = a.assets || {};
+    const art = JSON.stringify([st.config.clientId || "", as.large_image || "", as.small_image || ""]);
+    if (art !== artShown) {
+      artShown = art;
+      const [clientId, large, small] = JSON.parse(art);
+      const url = (key) => (key ? api().ArtURL(clientId, key) : Promise.resolve(""));
+      Promise.all([url(large), url(small)]).then(([largeURL, smallURL]) => {
+        if (artShown !== art) return;
+        $("p-art").src = largeURL || "unbeatable.png";
+        $("p-small").hidden = !smallURL;
+        if (smallURL) $("p-small").src = smallURL;
+      });
+    }
   } else {
     timerStart = 0;
   }

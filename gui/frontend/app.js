@@ -136,6 +136,7 @@ function renderAdvanced() {
   form.clientId.placeholder = view.defaults.clientId;
   form.socket.value = file.socket || "";
   form.verbose.checked = !!file.verbose;
+  form.noCovers.checked = !!file.noCovers;
   renderShowSwitch();
   applyLocks();
 }
@@ -160,7 +161,7 @@ function applyLocks() {
   show.disabled = overridden.includes("hidden");
   show.title = show.disabled ? `Set by ${view.envVars.hidden} in the daemon's environment` : "";
   const form = $("advanced");
-  for (const key of ["largeImage", "clientId", "socket", "verbose"]) {
+  for (const key of ["largeImage", "clientId", "socket", "verbose", "noCovers"]) {
     const input = form[key];
     input.disabled = overridden.includes(key);
     input.title = input.disabled ? `Set by ${view.envVars[key]} in the daemon's environment` : "";

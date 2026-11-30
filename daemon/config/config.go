@@ -33,8 +33,8 @@ type Config struct {
 	ClientID   string `json:"clientId,omitempty"`
 	Socket     string `json:"socket,omitempty"`
 	Verbose    bool   `json:"verbose,omitempty"`
-	// Hidden keeps the game off Discord without closing it.
-	Hidden bool `json:"hidden,omitempty"`
+	Hidden     bool   `json:"hidden,omitempty"` // Hidden keeps the game off Discord without closing it.
+	NoCovers   bool   `json:"noCovers,omitempty"`
 	// CustomStyles are styles made in the settings app; Style can name one.
 	CustomStyles []presence.CustomStyle `json:"customStyles,omitempty"`
 }
@@ -47,6 +47,7 @@ const (
 	KeySocket     = "socket"
 	KeyVerbose    = "verbose"
 	KeyHidden     = "hidden"
+	KeyNoCovers   = "noCovers"
 )
 
 var EnvVars = map[string]string{
@@ -56,6 +57,7 @@ var EnvVars = map[string]string{
 	KeySocket:     "UNBEATABLE_RPC_SOCKET",
 	KeyVerbose:    "UNBEATABLE_RPC_VERBOSE",
 	KeyHidden:     "UNBEATABLE_RPC_HIDDEN",
+	KeyNoCovers:   "UNBEATABLE_RPC_NO_COVERS",
 }
 
 func Defaults() Config {
@@ -163,6 +165,7 @@ func Resolve(file Config, o Overrides) (Config, error) {
 	}
 	c.Verbose = file.Verbose
 	c.Hidden = file.Hidden
+	c.NoCovers = file.NoCovers
 	c.CustomStyles = file.CustomStyles
 
 	for key, v := range o {
@@ -175,15 +178,18 @@ func Resolve(file Config, o Overrides) (Config, error) {
 			c.ClientID = v
 		case KeySocket:
 			c.Socket = v
-		case KeyVerbose, KeyHidden:
+		case KeyVerbose, KeyHidden, KeyNoCovers:
 			b, err := strconv.ParseBool(v)
 			if err != nil {
 				return c, fmt.Errorf("%s: %q is not true or false", key, v)
 			}
-			if key == KeyVerbose {
+			switch key {
+			case KeyVerbose:
 				c.Verbose = b
-			} else {
+			case KeyHidden:
 				c.Hidden = b
+			default:
+				c.NoCovers = b
 			}
 		default:
 			return c, fmt.Errorf("unknown setting %q", key)

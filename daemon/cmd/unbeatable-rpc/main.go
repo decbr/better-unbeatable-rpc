@@ -188,7 +188,7 @@ func (d *daemon) load(initial bool) (presence.Update, error) {
 		d.log.Printf("settings reloaded: style %s, client ID %s", cfg.Style, cfg.ClientID)
 	}
 	opts := presence.Options{LargeImage: cfg.EffectiveLargeImage(), LargeText: largeText, Style: style}
-	if cfg.ClientID == config.DefaultClientID && cfg.LargeImage == "" {
+	if cfg.ClientID == config.DefaultClientID && cfg.LargeImage == "" && !cfg.NoCovers {
 		opts.Covers = presence.Covers
 	}
 	return presence.Update{

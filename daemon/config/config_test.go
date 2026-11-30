@@ -43,11 +43,11 @@ func TestSaveRoundTrip(t *testing.T) {
 
 func TestResolvePrecedence(t *testing.T) {
 	file := Config{Style: "spotify", ClientID: "111", Socket: "/file", Verbose: true}
-	got, err := Resolve(file, Overrides{KeyClientID: "222", KeyVerbose: "0"})
+	got, err := Resolve(file, Overrides{KeyClientID: "222", KeyVerbose: "0", KeyNoCovers: "1"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := Config{Style: "spotify", ClientID: "222", Socket: "/file", Verbose: false}
+	want := Config{Style: "spotify", ClientID: "222", Socket: "/file", Verbose: false, NoCovers: true}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("got %+v, want %+v", got, want)
 	}

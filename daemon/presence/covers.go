@@ -102,6 +102,13 @@ var Covers = map[string]string{
 	"cover_yeahx6":                     "cover_yeahx6",
 	"cover_yeahx6radio":                "cover_yeahx6radio",
 	"cover_zero_moment_ac":             "cover_zero_moment_ac",
+	// patch 2.6
+	"cover_citation_needed": "cover_citation_needed",
+	"cover_feel_everything": "cover_feel_everything",
+	// patch 2.7
+	"cover_no_signal_postergirlxoxo_v": "cover_no_signal_postergirlxoxo_v",
+	"cover_proper_break_beat":          "cover_proper_break_beat",
+	"cover_reflecting_back_seven_year": "cover_reflecting_back_seven_year",
 
 	// Breakout
 	"cover_ababkababbab":           "cover_ababkababbab",
@@ -114,6 +121,7 @@ var Covers = map[string]string{
 	"cover_hotelroom215":           "cover_hotelroom215",
 	"cover_misery_index":           "cover_misery_index",
 	"cover_square_up":              "cover_square_up",
+	"cover_square_up_locked_in":    "cover_square_up_locked_in", // patch 2.7
 	"cover_welcome_to_slamtown":    "cover_welcome_to_slamtown",
 
 	// Jamie Paige

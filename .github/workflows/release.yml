@@ -112,17 +112,17 @@ jobs:
           {
             echo "## Install"
             echo
-            echo "### Linux"
+            echo "### Windows (gui)"
+            echo
+            echo "Extract \`better-unbeatable-rpc-$version-windows-x86_64.zip\`, then double-click **install.cmd**."
+            echo
+            echo "### Linux (cli)"
             echo
             echo '```bash'
             echo "tar xzf better-unbeatable-rpc-$version-linux-x86_64.tar.gz"
             echo "cd better-unbeatable-rpc-$version-linux-x86_64"
             echo "./install.sh"
             echo '```'
-            echo
-            echo "### Windows"
-            echo
-            echo "Extract better-unbeatable-rpc-$version-windows-x86_64.zip, then double-click **install.cmd**."
             echo
             echo "## Changes"
             echo

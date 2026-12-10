@@ -1,4 +1,4 @@
-VERSION  ?= 0.4.1
+VERSION  ?= 0.4.2
 GAME_DIR ?= $(HOME)/.local/share/Steam/steamapps/common/UNBEATABLE
 
 GO     ?= go
